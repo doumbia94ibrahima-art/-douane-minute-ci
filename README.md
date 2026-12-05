@@ -21,3 +21,16 @@ Ceci est un prototype front-end de démonstration. Il ne comprend pas encore :
 - stockage cloud, sauvegardes et journal d'audit.
 
 Ne pas utiliser pour établir une déclaration officielle ni saisir de données sensibles en production.
+
+
+## Lecture automatique des factures (test V1)
+
+- Depuis l’onglet **Lire une facture**, importer un PDF ou une image JPG/PNG/WEBP (8 Mo maximum).
+- L’extraction utilise l’API OpenAI côté serveur. La clé API n’est jamais placée dans le navigateur ni dans le dépôt GitHub.
+- Dans Vercel > Project > Settings > Environment Variables, configurer :
+  - `OPENAI_API_KEY` : clé API du projet OpenAI.
+  - `INVOICE_ACCESS_CODE` : code privé à communiquer uniquement aux testeurs autorisés.
+  - Facultatif : `OPENAI_MODEL` (par défaut `gpt-4.1`).
+- Après ajout/modification des variables, redéployer le projet.
+- Le code d’accès est un verrou de test partagé, pas un système de comptes. Ne pas utiliser avec des documents confidentiels ou un déploiement public à grande échelle avant la mise en place d’une authentification, d’une limitation d’usage et d’une politique de conservation des documents.
+- Les résultats sont des extractions à vérifier. Le modèle ne valide pas officiellement les codes HS et ne doit pas inventer l’origine des marchandises.
