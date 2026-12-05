@@ -9,6 +9,7 @@ Ouvrir `index.html` dans un navigateur moderne (Chrome, Safari, Edge).
 - Saisie des informations importateur, fournisseur, facture, Incoterm, fret et assurance
 - Ajout de plusieurs articles avec quantité, valeur, origine et HS Code proposé
 - Sauvegarde locale dans le navigateur (`localStorage`)
+- Génération d’un état de codage imprimable / PDF à partir des articles saisis
 - Export CSV par dossier
 
 ## Limites importantes
