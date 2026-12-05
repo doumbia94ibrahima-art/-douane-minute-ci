@@ -3,6 +3,12 @@ export const config = { api: { bodyParser: { sizeLimit: "12mb" } } };
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Méthode non autorisée." });
+  if (!process.env.INVOICE_ACCESS_CODE) {
+    return res.status(503).json({ error: "Le test est verrouillé : le responsable doit configurer INVOICE_ACCESS_CODE dans Vercel." });
+  }
+  if (req.headers["x-invoice-access-code"] !== process.env.INVOICE_ACCESS_CODE) {
+    return res.status(401).json({ error: "Code d’accès incorrect." });
+  }
   if (!process.env.OPENAI_API_KEY) {
     return res.status(503).json({ error: "Le service IA n’est pas encore configuré. La clé API doit être ajoutée dans les variables d’environnement Vercel sous OPENAI_API_KEY." });
   }
